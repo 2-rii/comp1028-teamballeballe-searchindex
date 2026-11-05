@@ -29,7 +29,7 @@ void fileloader(){  // this function will read all the .txt files in the documen
 
             }
         }
-    } closedir(folder); // closes the folder...
+    } closedir(folder); // closes the folder
 
 
 }
