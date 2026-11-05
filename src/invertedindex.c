@@ -97,5 +97,22 @@ int add_word(Node **head, const char *word, int doc_id){ //This function is the 
     return 0;
 }
 
+void free_nodes(Node *head){ //This function will be called at the end of the main's main to free the nodes to prevent leakage
+    Node *current=head; //First current is head, and checked until it is NULL
+    while (current!= NULL){
+        Node *nextWord= current->next; //Next word is assigned
+        fileMetadata *fD = current->file; //Current's file location is determined.
+
+        while (fD!=NULL){ //First fD is file "current". Checked until it is NULL.
+            fileMetadata *nextFile = fD->next; //Next file is assigned
+            free(fD); //Free the file location (second trail down)
+            fD= nextFile; //Fd is now assigned to the next file location
+        }
+        free(current->word); //Now, free the current the node's data (word)
+        free(current); //Then free, the node itself. Now the node and its dependents are gone. The next statement assigns the next one as the current now.
+        current=nextWord;
+    }
+}
+
 
 
