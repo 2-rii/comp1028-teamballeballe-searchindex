@@ -61,16 +61,16 @@ fileMetadata *create_fileReference(int doc_id) { //Function to create a file VAR
     return fd;
 }
 
-int add_word(Node **head, const char *word, int doc_id){
-    if (find_word(*head,word) != NULL){
-        Node *foundNode=find_word(*head,word);
-        if (find_file(foundNode,doc_id) != NULL){
-            fileMetadata *foundData=find_file(&foundNode,doc_id);
+int add_word(Node **head, const char *word, int doc_id){ //This function is the most tedious one, and basically just combines what the previous functions to create a functional word adder.
+    if (find_word(*head,word) != NULL){ //find the word, and make sure it's not NULL, else go to the else statement.
+        Node *foundNode=find_word(*head,word); //Assign to variable (will refactor later.)
+        fileMetadata *foundData=find_file(foundNode,doc_id); //find the file (if it exists) for where the word may be present.
+        if (foundData != NULL){ //If found, increment counter by one.
             foundData->freq++;
         }
         else{
-            if (create_fileReference(doc_id)!=NULL){
-                fileMetadata *fR=create_fileReference(doc_id);
+            fileMetadata *fR= create_fileReference(doc_id); //Else, will have to make a new file ref w the DocID.
+            if (fR!=NULL){ //Standard error checking, followed by assigning fR's next to the file stored in foundNode. Basically, the new record will point to the the old first record, then the word's file pointer moves to the new record.
                 fR->next=foundNode->file;
                 foundNode->file= fR;
             }
@@ -80,9 +80,22 @@ int add_word(Node **head, const char *word, int doc_id){
         }
     }
     else{
-        if (create_node(word)==NULL){
+        Node *newNode=create_node(word); //If cannot find word, create the node
+        if (newNode==NULL){ //Standard error checking.
             return -1;
         }
+        fileMetadata *fR = create_fileReference (doc_id); //Create the file ref. If erroneous, free the pointers and end it there (to prevent leaks) by returning -1
+        if (fR==NULL){
+            free(newNode->word);
+            free(newNode);
+            return -1;
+        }
+        newNode->file = fR; //If file created, and word successfully added, then the newNode becomes the head, and the old head becomes the head's next node.
+        newNode->next = *head;
+        *head = newNode;
     }
+    return 0;
 }
+
+
 
