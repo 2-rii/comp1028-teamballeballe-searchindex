@@ -79,3 +79,114 @@ int split_into_tokens(char text[], char tokens[MAX_TOKENS][MAX_TOKEN_LENGTH])
 }
 
 
+/*
+*POINT4: IGNORE EMPTY TOKENS
+*AN EMPTY TOKEN IS AWORD WITH NO LETTERS (ITS LENGHT IS ZERO)
+* we only keep the words that are not empty,moving them to the front of the array. returns the new number
+*/
+int remove_empty_tokens(char tokens[][MAX_TOKEN_LENGTH], int token_count)
+{
+    int new_count = 0;   /* how many good words we have kept so far */
+    int i;
+
+    for (i = 0; i < token_count; i++)
+    {
+        /* strlen() gives the number of letteers. 0 means empty. */
+        if (strlen(tokens[i]) > 0)
+        {
+            strcpy(tokens[new_count], tokens[i]);
+            new_count++;
+        }
+    }
+
+    return new_count;
+}
+
+*
+ * POINT 5: Count unique terms
+ * Total terms = how many words in total including repeats.
+ * Unique terms = how many DIFFERENT words.
+ * Example: "energy solar energy" -> total = 3 unique = 2
+ * Idea: for each word look at all the words BEFORE it.
+ * If we never saw it before, it is a new unique word.
+ */
+int count_unique_terms(char tokens[][MAX_TOKEN_LENGTH], int token_count)
+{
+    int unique = 0;
+    int i;
+    int j;
+    int seen_before;
+
+    for (i = 0; i < token_count; i++)
+    {
+        seen_before = 0;   /* 0 means not seen yet */
+
+        for (j = 0; j < i; j++)
+        {
+            //strcmp() returns 0 when the two words are exactly the same 
+            if (strcmp(tokens[i], tokens[j]) == 0)
+            {
+                seen_before = 1;
+                break;   // no need to keep checking 
+            }
+        }
+
+        if (seen_before == 0)
+        {
+            unique++;
+        }
+    }
+
+    return unique;
+}
+
+/*
+ * POINT 6: Stopword list
+ * Stopwords are very common words that do not help when searching
+ * Our rule: any word in this list is removed
+ * The list ends with NULL so we know where it stops
+ */
+const char *stopwords[] = {
+    "a", "an", "the", "is", "are", "was", "were",
+    "and", "or", "of", "to", "in", "on", "can", NULL
+};
+
+//Returns 1 if the word is a stopword, otherwise returns 0 
+int is_stopword(char word[])
+{
+    int i;
+
+    for (i = 0; stopwords[i] != NULL; i++)
+    {
+        if (strcmp(word, stopwords[i]) == 0)
+        {
+            return 1;   /* found itso it is a stopword */
+        }
+    }
+    return 0;           //not in the list 
+}
+
+/* Keeps only the words that are NOT stopwords.
+   Returns the new number of words. */
+int remove_stopwords(char tokens[][MAX_TOKEN_LENGTH], int token_count)
+{
+    int new_count = 0;
+    int i;
+
+    for (i = 0; i < token_count; i++)
+    {
+        if (!is_stopword(tokens[i]))
+        {
+            strcpy(tokens[new_count], tokens[i]);
+            new_count++;
+        }
+    }
+
+    return new_count;
+}
+
+
+
+
+
+
