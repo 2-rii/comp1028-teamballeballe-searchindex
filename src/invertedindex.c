@@ -1,18 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-typedef struct fileMetadata { //This struct contains the document id, the frequency of the word in the document and its next pointer to be used in node.
-    int doc_id;
-    int freq;
-    struct fileMetadata *next;
-} fileMetadata;
-
-typedef struct Node {  //This struct contains a "string", its metadata, and the next node pointer.
-    char *word;
-    fileMetadata *file;
-    struct Node *next;
-} Node;
+#include "index.h"
 
 Node *find_word(Node *head, const char *word) { //What this function essentially does is:
     Node *current = head;                        //This is the current node, which is obviously the head when finding

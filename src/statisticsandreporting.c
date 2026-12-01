@@ -25,15 +25,15 @@ static int compare_term_counts(const void *a, const void *b)
     }
     return strcmp(x->term, y->term);
 }
-/* Count how many documents contain this term (walk the posting list).
- *   1. Startt at the first posting.
+/* Count how many documents contain this term (walk the fileMetadata list).
+ *   1. Startt at the first fileMetadata.
  *   2. add 1 to the counter.
- *   3. Jump to the next posting.
+ *   3. Jump to the next fileMetadata.
  *   4. Stop when we hit NULL end of the list. */
-static int count_postings(const TermNode *t)
+static int count_fileMetadatas(const Node *t)
 {
     int n = 0;
-    const Posting *p = t->postings;
+    const fileMetadata *p = t->file;
 
     while (p != NULL) {
         n++;
@@ -44,13 +44,13 @@ static int count_postings(const TermNode *t)
 
 /* total times this term appears in all documents together.
    Same walk, but we add the frequency instead of 1. */
-static long total_frequency(const TermNode *t)
+static long total_frequency(const Node *t)
 {
     long sum = 0;
-    const Posting *p = t->postings;
+    const fileMetadata *p = t->file;
 
     while (p != NULL) {
-        sum += p->frequency;
+        sum += p->freq;
         p = p->next;
     }
     return sum;
@@ -60,7 +60,7 @@ static long total_frequency(const TermNode *t)
 static int count_terms(const Index *idx)
 {
     int n = 0;
-    const TermNode *t = idx->terms;
+    const Node *t = idx->terms;
 
     while (t != NULL) {
         n++;
@@ -134,10 +134,10 @@ void write_document_stats(FILE *out, const Index *idx)
 /* 3. INDEX STATISTICS  */
 void write_index_stats(FILE *out, const Index *idx)
 {
-    const TermNode *t;
-    long total_postings = 0;          /* all term-document pairs added up  */
+    const Node *t;
+    long total_fileMetadatas = 0;          /* all term-document pairs added up  */
     int term_count = 0;               /* how many unique terms             */
-    int longest = 0;                  /* biggest posting list so far       */
+    int longest = 0;                  /* biggest fileMetadata list so far       */
     const char *longest_term = NULL;  /* the term that owns that list      */
 
     fprintf(out, "=== Index Statistics ===\n");
@@ -152,24 +152,24 @@ void write_index_stats(FILE *out, const Index *idx)
     for (t = idx->terms; t != NULL; t = t->next) {
 
         /* STEP 3: Count how many documents contain this term. */
-        int p = count_postings(t);
+        int p = count_fileMetadatas(t);
 
         term_count++;
-        total_postings += p;
+        total_fileMetadatas += p;
 
-        /* STEP 4: Biggest posting list so far? Remember it. */
+        /* STEP 4: Biggest fileMetadata list so far? Remember it. */
         if (p > longest) {
             longest = p;
-            longest_term = t->term;
+            longest_term = t->word;
         }
     }
 
     /* STEP 5: Print everything. */
     fprintf(out, "Unique terms in index    : %d\n", term_count);
-    fprintf(out, "Posting entries (term-document pairs): %ld\n", total_postings);
-    fprintf(out, "Average postings per term: %.2f\n",
-            (double)total_postings / term_count);
-    fprintf(out, "Longest posting list     : \"%s\" (in %d documents)\n",
+    fprintf(out, "fileMetadata entries (term-document pairs): %ld\n", total_fileMetadatas);
+    fprintf(out, "Average fileMetadatas per term: %.2f\n",
+            (double)total_fileMetadatas / term_count);
+    fprintf(out, "Longest fileMetadata list     : \"%s\" (in %d documents)\n",
             longest_term, longest);
     fprintf(out, "\n");
 }
@@ -179,7 +179,7 @@ void write_top_terms(FILE *out, const Index *idx, int n)
 {
     int term_count, i;
     TermCount *list;
-    const TermNode *t;
+    const Node *t;
 
     fprintf(out, "=== Top %d Most Frequent Terms ===\n", n);
 
@@ -203,7 +203,7 @@ void write_top_terms(FILE *out, const Index *idx, int n)
                array (sorting works on arrays, not linked lists). */
     i = 0;
     for (t = idx->terms; t != NULL; t = t->next) {
-        list[i].term  = t->term;
+        list[i].term  = t->word;
         list[i].count = total_frequency(t);
         i++;
     }

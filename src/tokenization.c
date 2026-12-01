@@ -1,14 +1,11 @@
-*tokenizer.c 
-*COMP1028 - Document search engine - tokenization part 
+//tokenizer.c 
+//COMP1028 - Document search engine - tokenization part 
 
 
- #include <stdio> /*for printf*/
- #include <ctype.h> /*for tolower*/
- #include <string.h> /*for strtok*/
-
- #define MAX_TOKEN_LENGTH 50 /* the longest word we will store (49 leters +1 for the '\0' at the end)*/
-
- #define MAX_TOKENS 1000 /* the most words we will store from one text*/
+#include <stdio.h> /*for printf*/
+#include <ctype.h> /*for tolower*/
+#include <string.h> /*for strtok*/
+#include "tokenizer.h"
 /*
 *point 1: convert text to lowercase 
 "Solar" and "solar" must be treated as the same word.
@@ -102,7 +99,7 @@ int remove_empty_tokens(char tokens[][MAX_TOKEN_LENGTH], int token_count)
     return new_count;
 }
 
-*
+/*
  * POINT 5: Count unique terms
  * Total terms = how many words in total including repeats.
  * Unique terms = how many DIFFERENT words.
