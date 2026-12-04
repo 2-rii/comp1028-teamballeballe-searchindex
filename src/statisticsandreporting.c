@@ -4,9 +4,13 @@
 #include <string.h>
 #include "stats.h"
 
+/* The teams global index. It is created in engine.c (Raza);
+   extern means this lives in another file, let me use it here */
+extern Index g_index;
 
-/* A little box holding: a word plus how many times it appears overall.
-   We need this to sort the words by popularity. */
+
+//A little box holding a word plus how many times it appears overall.
+   We need this to sort the words by popularity. 
 typedef struct {
     const char *term;   // the word itself            
     long count;         //its total count everywhere 
@@ -26,7 +30,7 @@ static int compare_term_counts(const void *a, const void *b)
     return strcmp(x->term, y->term);
 }
 /* Count how many documents contain this term (walk the fileMetadata list).
- *   1. Startt at the first fileMetadata.
+ *   1. Start at the first fileMetadata.
  *   2. add 1 to the counter.
  *   3. Jump to the next fileMetadata.
  *   4. Stop when we hit NULL end of the list. */
@@ -227,20 +231,79 @@ void write_top_terms(FILE *out, const Index *idx, int n)
     free(list);
 }
 
-/* MENU FUNCTIONS (call these from main.c)  */
+/* MENU FUNCTIONS (called from main.c)
+ *
+ * Raza's agreed names:
+ *     void view_document(int id);
+ *     void show_statistics(void);
+ *     int  save_report(const char *path);
+ * They take no Index, because they use the team's global index g_index
+ * (built by Raza's build_index in engine.c). Each one just passes
+ * &g_index to the write_* functions above, so those stay the same.
+ */
+
+/* "View Document": print one document's details and its full text.
+   id is 0-based, so the first document is 0. */
+void view_document(int id)
+{
+    const Document *d;
+    FILE *fp;
+    char line[1024];
+    char fallback_path[512];
+
+    /* STEP 1: Safety checks. Nothing loaded, or an id that doesn't exist. */
+    if (g_index.doc_count == 0) {
+        printf("No documents loaded yet.\n");
+        return;
+    }
+    if (id < 0 || id >= g_index.doc_count) {
+        printf("Invalid document ID %d. Choose 0 to %d.\n",
+               id, g_index.doc_count - 1);
+        return;
+    }
+
+    d = &g_index.docs[id];
+
+    /* STEP 2: Print the document's details. */
+    printf("=== Document %d: %s ===\n", d->id, d->filename);
+    printf("Total terms : %d\n", d->total_terms);
+    printf("Unique terms: %d\n", d->unique_terms);
+    printf("----------------------------------------\n");
+
+    /* STEP 3: Open the file. The stored filename may already include the
+       folder, so try it as it is first, then inside documents/. */
+    fp = fopen(d->filename, "r");
+    if (fp == NULL) {
+        snprintf(fallback_path, sizeof(fallback_path), "documents/%s", d->filename);
+        fp = fopen(fallback_path, "r");
+    }
+    if (fp == NULL) {
+        printf("Could not open the file for this document.\n");
+        return;
+    }
+
+    /* STEP 4: Print the file one line at a time until the end. */
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        printf("%s", line);
+    }
+    printf("\n----------------------------------------\n");
+
+    /* STEP 5: Close the file. */
+    fclose(fp);
+}
 
 /* "Show Statistics": print all four sections on the screen. */
-void show_statistics(const Index *idx)
+void show_statistics(void)
 {
-    write_collection_stats(stdout, idx);
-    write_document_stats(stdout, idx);
-    write_index_stats(stdout, idx);
-    write_top_terms(stdout, idx, 10);
+    write_collection_stats(stdout, &g_index);
+    write_document_stats(stdout, &g_index);
+    write_index_stats(stdout, &g_index);
+    write_top_terms(stdout, &g_index, 10);
 }
 
 /* "Save Report": same four sections, written into a file.
    Returns 1 if it worked, 0 if it failed. */
-int save_report(const Index *idx, const char *path)
+int save_report(const char *path)
 {
     FILE *fp;
 
@@ -249,24 +312,23 @@ int save_report(const Index *idx, const char *path)
         path = "report.txt";
     }
 
-    /* STEP 2: Open for writing (w creates overwrites).
-               fopen returns null if it fails. */
+    /* STEP 2: Open for writing ("w" creates or overwrites).
+               fopen returns NULL if it fails. */
     fp = fopen(path, "w");
     if (fp == NULL) {
         return 0;
     }
 
-    /* STEP 3: title, then the same four sections as the screen. */
+    /* STEP 3: Title, then the same four sections as the screen. */
     fprintf(fp, "Document Search Engine - Report\n");
     fprintf(fp, "================================\n\n");
 
-    write_collection_stats(fp, idx);
-    write_document_stats(fp, idx);
-    write_index_stats(fp, idx);
-    write_top_terms(fp, idx, 10);
+    write_collection_stats(fp, &g_index);
+    write_document_stats(fp, &g_index);
+    write_index_stats(fp, &g_index);
+    write_top_terms(fp, &g_index, 10);
 
     /* STEP 4: Close the file. This also makes sure everything is saved. */
     fclose(fp);
     return 1;
 }
-
