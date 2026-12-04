@@ -1,7 +1,7 @@
 /*
  * Part 7: Menu-Driven User Interface
  * Author: [Mohammad Azan Misri]
- * Date: 16 Nov 2026
+ * Date: 16 Nov 2026 (updated 4 Dec 2026)
  * What it does: shows the menu, reads the user's choices safely,
  * and calls my teammates' functions.
  */
@@ -9,18 +9,24 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "index.h"
 
 /* Functions written by my teammates */
-int  loadCollection(const char *folder);
-int  buildIndex(void);
-void showStatistics(void);
-void searchIndex(const char *query, int topN);
-void viewDocument(int id);
-int  saveReport(const char *filename);
+int  load_collection(const char *folder);
+int  build_index(void);
+void show_statistics(void);
+void run_search(const char *query, int topN);
+void view_document(int id);
+int  save_report(const char *filename);
+int  save_index(Node *invIndhead, const char *filename);   /* 0 = ok, -1 = error */
+int  load_index(Node **head, const char *filename);        /* 0 = ok, -1 = error */
+
+/* The global index. It is created in engine.c */
+extern Node *g_index;
 
 /* Variables that remember what the user has done */
 int docCount = 0;      /* number of loaded documents */
-int indexBuilt = 0;    /* 1 = index is built */
+int indexBuilt = 0;    /* 1 = index is ready (built or loaded) */
 int topN = 5;          /* how many results to show */
 
 /* Read one line of text from the user */
@@ -48,10 +54,12 @@ void printMenu(void) {
     printf("4. Search\n");
     printf("5. View Document\n");
     printf("6. Save Results/Report\n");
-    printf("7. Set Number of Results (now: %d)\n", topN);
-    printf("8. Exit\n");
+    printf("7. Save Index\n");
+    printf("8. Load Index\n");
+    printf("9. Set Number of Results (now: %d)\n", topN);
+    printf("10. Exit\n");
     printf("==================================\n");
-    printf("Enter your choice (1-8): ");
+    printf("Enter your choice (1-10): ");
 }
 
 /* Option 1 */
@@ -66,7 +74,7 @@ void menuLoad(void) {
         return;
     }
 
-    docCount = loadCollection(folder);
+    docCount = load_collection(folder);
     indexBuilt = 0;                     /* old index is no longer valid */
 
     if (docCount <= 0) {
@@ -83,7 +91,7 @@ void menuBuild(void) {
         printf("Please load a collection first (option 1).\n");
         return;
     }
-    if (buildIndex() == 1) {
+    if (build_index() == 1) {
         indexBuilt = 1;
         printf("Index built successfully.\n");
     } else {
@@ -97,7 +105,7 @@ void menuStatistics(void) {
         printf("Please build the index first (option 2).\n");
         return;
     }
-    showStatistics();
+    show_statistics();
 }
 
 /* Option 4 */
@@ -125,7 +133,7 @@ void menuSearch(void) {
         return;
     }
 
-    searchIndex(query, topN);
+    run_search(query, topN);
 }
 
 /* Option 5 */
@@ -144,7 +152,7 @@ void menuView(void) {
         printf("Invalid document ID.\n");
         return;
     }
-    viewDocument(id);
+    view_document(id - 1);              /* teammates count from 0 */
 }
 
 /* Option 6 */
@@ -153,7 +161,7 @@ void menuSave(void) {
         printf("Please build the index first (option 2).\n");
         return;
     }
-    if (saveReport("report.txt") == 1) {
+    if (save_report("report.txt") == 1) {
         printf("Saved to report.txt\n");
     } else {
         printf("Error: could not save the report.\n");
@@ -161,6 +169,42 @@ void menuSave(void) {
 }
 
 /* Option 7 */
+void menuSaveIndex(void) {
+    if (indexBuilt == 0) {
+        printf("Please build or load an index first.\n");
+        return;
+    }
+    if (save_index(g_index, "index.txt") == 0) {    /* 0 means it worked */
+        printf("Index saved to index.txt\n");
+    } else {
+        printf("Error: could not save the index.\n");
+    }
+}
+
+/* Option 8 */
+void menuLoadIndex(void) {
+    if (docCount == 0) {
+        printf("Please load a collection first (option 1).\n");
+        return;
+    }
+
+    /* throw away any old index, so words are not added twice */
+    if (g_index != NULL) {
+        free_nodes(g_index);
+        g_index = NULL;
+        indexBuilt = 0;
+    }
+
+    if (load_index(&g_index, "index.txt") == 0) {   /* 0 means it worked */
+        indexBuilt = 1;
+        printf("Index loaded from index.txt\n");
+    } else {
+        indexBuilt = 0;
+        printf("Error: could not load the index.\n");
+    }
+}
+
+/* Option 9 */
 void menuSetTopN(void) {
     int n;
 
@@ -175,25 +219,26 @@ void menuSetTopN(void) {
     printf("Now showing top %d results.\n", topN);
 }
 
-/* Main: show the menu until the user chooses 8 */
-int main(void) {
+/* The menu loop. main() in engine.c calls this. */
+void run_menu(void) {
     int choice = 0;
 
-    while (choice != 8) {
+    while (choice != 10) {
         printMenu();
         choice = readNumber();
 
         switch (choice) {
-            case 1: menuLoad();       break;
-            case 2: menuBuild();      break;
-            case 3: menuStatistics(); break;
-            case 4: menuSearch();     break;
-            case 5: menuView();       break;
-            case 6: menuSave();       break;
-            case 7: menuSetTopN();    break;
-            case 8: printf("Goodbye!\n"); break;
-            default: printf("Invalid choice. Type 1 to 8.\n");
+            case 1:  menuLoad();       break;
+            case 2:  menuBuild();      break;
+            case 3:  menuStatistics(); break;
+            case 4:  menuSearch();     break;
+            case 5:  menuView();       break;
+            case 6:  menuSave();       break;
+            case 7:  menuSaveIndex();  break;
+            case 8:  menuLoadIndex();  break;
+            case 9:  menuSetTopN();    break;
+            case 10: printf("Goodbye!\n"); break;
+            default: printf("Invalid choice. Type 1 to 10.\n");
         }
     }
-    return 0;
 }
