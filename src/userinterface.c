@@ -22,7 +22,7 @@ int  save_index(Node *invIndhead, const char *filename);   /* 0 = ok, -1 = error
 int  load_index(Node **head, const char *filename);        /* 0 = ok, -1 = error */
 
 /* The global index. It is created in engine.c */
-extern Node *g_index;
+extern Index g_index;
 
 /* Variables that remember what the user has done */
 int docCount = 0;      /* number of loaded documents */
@@ -174,7 +174,7 @@ void menuSaveIndex(void) {
         printf("Please build or load an index first.\n");
         return;
     }
-    if (save_index(g_index, "index.txt") == 0) {    /* 0 means it worked */
+    if (save_index(g_index.terms, "index.txt") == 0) {    /* 0 means it worked */
         printf("Index saved to index.txt\n");
     } else {
         printf("Error: could not save the index.\n");
@@ -189,13 +189,13 @@ void menuLoadIndex(void) {
     }
 
     /* throw away any old index, so words are not added twice */
-    if (g_index != NULL) {
-        free_nodes(g_index);
-        g_index = NULL;
+    if (g_index.terms != NULL) {
+        free_nodes(g_index.terms);
+        g_index.terms = NULL;
         indexBuilt = 0;
     }
 
-    if (load_index(&g_index, "index.txt") == 0) {   /* 0 means it worked */
+    if (load_index(&g_index.terms, "index.txt") == 0) {   /* 0 means it worked */
         indexBuilt = 1;
         printf("Index loaded from index.txt\n");
     } else {
