@@ -1,15 +1,16 @@
 /*
- * Part 7: Menu-Driven User Interface
- * Author: [Mohammad Azan Misri]
- * Date: 16 Nov 2026 (updated 4 Dec 2026)
- * What it does: shows the menu, reads the user's choices safely,
- * and calls my teammates' functions.
+- Part 7: Menu-Driven User Interface
+- Author: [Mohammad Azan Misri]
+- Date: 16 Nov 2026 (updated 4 Dec 2026)
+- What it does: shows the menu, reads the user's choices safely,
+- and calls my teammates' functions.
  */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "index.h"
+#include "benchmark.h"
 
 /* Functions written by my teammates */
 int  load_collection(const char *folder);
@@ -57,9 +58,10 @@ void printMenu(void) {
     printf("7. Save Index\n");
     printf("8. Load Index\n");
     printf("9. Set Number of Results (now: %d)\n", topN);
-    printf("10. Exit\n");
+    printf("10. Run Benchmark (Linear Scan vs Index)\n");
+    printf("11. Exit\n");
     printf("==================================\n");
-    printf("Enter your choice (1-10): ");
+    printf("Enter your choice (1-11): ");
 }
 
 /* Option 1 */
@@ -219,11 +221,25 @@ void menuSetTopN(void) {
     printf("Now showing top %d results.\n", topN);
 }
 
+/* Option 10 */
+void menuBenchmark(void) {
+    char word[256];
+
+    if (indexBuilt == 0) {
+        printf("Please build or load the index first (option 2 or 8).\n");
+        return;
+    }
+
+    printf("Enter word to benchmark: ");
+    readLine(word, sizeof(word));
+    run_benchmark(word);
+}
+
 /* The menu loop. main() in engine.c calls this. */
 void run_menu(void) {
     int choice = 0;
 
-    while (choice != 10) {
+    while (choice != 11) {
         printMenu();
         choice = readNumber();
 
@@ -237,8 +253,9 @@ void run_menu(void) {
             case 7:  menuSaveIndex();  break;
             case 8:  menuLoadIndex();  break;
             case 9:  menuSetTopN();    break;
-            case 10: printf("Goodbye!\n"); break;
-            default: printf("Invalid choice. Type 1 to 10.\n");
+            case 10: menuBenchmark();  break;
+            case 11: printf("Goodbye!\n"); break;
+            default: printf("Invalid choice. Type 1 to 11.\n");
         }
     }
 }
