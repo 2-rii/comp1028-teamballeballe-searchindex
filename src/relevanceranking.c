@@ -2,8 +2,15 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include "index.h" //gives Node, fileMetadata, Document and Index
+#include "tokenizer.h" //tokenizer functions
+#define MAX_QUERY_TEXT 512 //the biggest query to copy into the tokenizer
 #define MAX_QUERY_TERMS 20 // the max amount of different words allowed in one query
 #define MAX_WORD 64 //max length of a word that can be stored
+
+
+extern Index g_index; //the global index, created in engine.c
+
 
 typedef struct {
     int doc_id; // which document this result is for
@@ -13,38 +20,32 @@ typedef struct {
 
 int tokenizequery(const char *query, char terms[][MAX_WORD], int maxTerms){ //turns the query into lowercase and returns how many it words found
     int n = 0; //how many words found so far
-    int i = 0; //position in the query
+    char text[MAX_QUERY_TEXT]; //a copy of the query (the tokenizer changes the text it is given)
+    char tokens[MAX_TOKENS][MAX_TOKEN_LENGTH]; //the words the tokenizer finds
+    int tokenCount; //amount of words the tokenizer found
 
-    while (query[i] != '\0' && n < maxTerms) { //loops if query is not an empty
-        char word[MAX_WORD]; // the word being built
-        int len = 0; //amount of letters so far
+    strncpy(text, query, sizeof(text) - 1); //copies the query but the right amount
+    text[sizeof(text) - 1] = '\0'; //makes sure the copy ends like a string with \0 at the end
+    to_lowercase(text); //same cleaning steps as the documents
+    replace_punctuation(text);
+    tokenCount = split_into_tokens(text, tokens);
+    tokenCount = remove_empty_tokens(tokens, tokenCount);
+    tokenCount = remove_stopwords(tokens, tokenCount);
+
+    for (int i = 0; i < tokenCount && n < maxTerms; i++) {  //loops over the tokenizer's words
         int dup = 0;  //adds 1 if a word is duplicate or typed out twice
-    
-        while (query[i] != '\0' && !isalpha((unsigned char)query[i])){ //skips spaces and punctuation
-            i++;  //skips and goes on to the next letter
-        }
-
-        if (query[i] == '\0') { // reached end of the query
-                break; //no more words
-        }
-
-        while (isalpha((unsigned char)query[i])) {
-            if (len < MAX_WORD - 1)
-                word[len++] = (char)tolower((unsigned char)query[i]);  // lowercases each letter and saves it and increments len
-            i++; // next letter
-        }
-        word[len] = '\0'; //makes sure the words are a string so it adds an end mark
 
         for (int j = 0; j < n; j++) { // checks to see if the word is already saved or not
-            if (strcmp(terms[j], word) == 0) { dup = 1; break; } // if word is repeated then stop searching
+            if (strcmp(terms[j], tokens[i]) == 0) { dup = 1; break; } // if word is repeated then stop searching
         }
         if (!dup) { //if the word was not repeated
-            strcpy(terms[n], word); //copy the word in the next free space
+            strcpy(terms[n], tokens[i]); //copy the word in the next free space
             n++; //increment as one more word is saved
         }
     }
     return n; //returns the number off words that were saved
 }
+
 
 int compareResult(const void *a, const void *b){ //decides which result goes into qsort first
     const Result *r1 = (const Result *)a; //turns the geeneric pointer into a result pointer
@@ -67,7 +68,7 @@ int rankDocs(const char *query, Node *head, int count, Result **results_out){ //
 
     numTerms = tokenizequery(query, terms, MAX_QUERY_TERMS);
     if (numTerms == 0) { //if no words searched
-        printf("your query is empty\n");
+        printf("your query is empty, or has no searchable words\n");
         return -1; // -1 means an error
     }
     if (count <= 0) { //if no documents were loaded
@@ -112,7 +113,7 @@ void printResults(FILE *out, Result *results, int n, Document *docs, int results
     char terms[MAX_QUERY_TERMS][MAX_WORD]; //query words
     int numTerms; //number of query words
     if (n <= 0) { //0 matches
-        fprintf(out, "no documents match your query\n");
+        fprintf(out, "no matches found for \"%s\"\n", query);
         return;
     }
     numTerms = tokenizequery(query, terms, MAX_QUERY_TERMS); //same query gives the same word order as rankDocs
@@ -147,4 +148,8 @@ void searchDocs(const char *query, Node *head, Document *docs, int count, int re
         printResults(stdout, results, n, docs, resultstoshow, query); //gives results to the user
     }
     free(results); //frees the memory
+}
+
+void run_search(const char *query, int topN){ //the function the menu calls (userinterface.c). It searches the team's global index
+    searchDocs(query, g_index.terms, g_index.docs, g_index.doc_count, topN);  // ranks and prints the top N results or tells user no matches
 }
