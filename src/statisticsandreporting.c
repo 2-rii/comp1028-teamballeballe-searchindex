@@ -10,7 +10,7 @@ extern Index g_index;
 
 
 //A little box holding a word plus how many times it appears overall.
-   We need this to sort the words by popularity. 
+//We need this to sort the words by popularity. 
 typedef struct {
     const char *term;   // the word itself            
     long count;         //its total count everywhere 
