@@ -1,4 +1,6 @@
 // Statistics and Reporting 
+// Author: Ayaan Sheikh
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -82,23 +84,23 @@ void write_collection_stats(FILE *out, const Index *idx)
     fprintf(out, "=== Collection Statistics ===\n");
 
     /* STEP 1: safety check. Nothing loaded -> say so and stop (no crash). */
-    if (idx == NULL || idx->doc_count == 0) {
+    if (idx == NULL || idx->docCount == 0) {
         fprintf(out, "No documents loaded yet.\n\n");
         return;
     }
 
     /* STEP 2: Add up the term count of every document. */
-    for (i = 0; i < idx->doc_count; i++) {
+    for (i = 0; i < idx->docCount; i++) {
         total_terms += idx->docs[i].total_terms;
     }
 
     /* STEP 3: Print the results.
        double makes C divide with decimals: 19/3 gives 6.33, not 6. */
-    fprintf(out, "Number of documents      : %d\n", idx->doc_count);
+    fprintf(out, "Number of documents      : %d\n", idx->docCount);
     fprintf(out, "Total terms (with repeats): %ld\n", total_terms);
     fprintf(out, "Unique terms             : %d\n", count_terms(idx));
     fprintf(out, "Average terms per document: %.2f\n",
-            (double)total_terms / idx->doc_count);
+            (double)total_terms / idx->docCount);
     fprintf(out, "\n");
 }
 
@@ -110,7 +112,7 @@ void write_document_stats(FILE *out, const Index *idx)
     fprintf(out, "=== Per-Document Statistics ===\n");
 
     /* sTEP 1: Safety check again. */
-    if (idx == NULL || idx->doc_count == 0) {
+    if (idx == NULL || idx->docCount == 0) {
         fprintf(out, "No documents loaded yet.\n\n");
         return;
     }
@@ -121,7 +123,7 @@ void write_document_stats(FILE *out, const Index *idx)
     fprintf(out, "---- ------------------------------ ------------ ------------\n");
 
     /* STEP 3: One row per document. */
-    for (i = 0; i < idx->doc_count; i++) {
+    for (i = 0; i < idx->docCount; i++) {
         const Document *d = &idx->docs[i];   /* shortcut so we type less */
 
         fprintf(out, "%-4d %-30s %12d %12d\n",
@@ -252,13 +254,13 @@ void view_document(int id)
     char fallback_path[512];
 
     /* STEP 1: Safety checks. Nothing loaded, or an id that doesn't exist. */
-    if (g_index.doc_count == 0) {
+    if (g_index.docCount == 0) {
         printf("No documents loaded yet.\n");
         return;
     }
-    if (id < 0 || id >= g_index.doc_count) {
+    if (id < 0 || id >= g_index.docCount) {
         printf("Invalid document ID %d. Choose 0 to %d.\n",
-               id, g_index.doc_count - 1);
+               id, g_index.docCount - 1);
         return;
     }
 

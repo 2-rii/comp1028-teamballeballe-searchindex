@@ -1,8 +1,5 @@
-/*
- * Linear-scan benchmark
- * Author: Mohammad Azan Misri
- * Date: 4 Dec 2026
- */
+// Linear-scan benchmark
+//Author: Mohammad Azan Misri
 
 #include <stdio.h>
 #include <stdlib.h>

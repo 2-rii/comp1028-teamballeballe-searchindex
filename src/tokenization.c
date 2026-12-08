@@ -1,5 +1,5 @@
-//tokenizer.c 
-//COMP1028 - Document search engine - tokenization part 
+// Tokenizer
+// Author(s): Ayaan Sheikh & Mohammad Azaan Misri
 
 
 #include <stdio.h> /*for printf*/

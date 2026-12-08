@@ -1,3 +1,8 @@
+// Inverted Index index file
+// Author: Muhammad Raza
+
+
+
 #ifndef INDEX_H
 #define INDEX_H
 
@@ -23,7 +28,7 @@ typedef struct {
 typedef struct {// bundles everything the stats code needs, attempt at centralization
     Node *terms;
     Document *docs;
-    int doc_count;
+    int docCount;
 } Index;
 
 Node *find_word(Node *head, const char *word);

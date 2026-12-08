@@ -1,3 +1,7 @@
+// Search Query
+// Author: Ammar Ali Farooqi
+
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

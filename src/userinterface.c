@@ -1,10 +1,5 @@
-/*
-- Part 7: Menu-Driven User Interface
-- Author: [Mohammad Azan Misri]
-- Date: 16 Nov 2026 (updated 4 Dec 2026)
-- What it does: shows the menu, reads the user's choices safely,
-- and calls my teammates' functions.
- */
+// User Interface
+// Author: Mohammad Azan Misri
 
 #include <stdio.h>
 #include <stdlib.h>
