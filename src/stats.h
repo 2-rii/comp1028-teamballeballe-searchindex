@@ -12,7 +12,8 @@ void write_collection_stats(FILE *out, const Index *idx);
 void write_document_stats(FILE *out, const Index *idx);
 void write_index_stats(FILE *out, const Index *idx);
 void write_top_terms(FILE *out, const Index *idx, int n);
-void show_statistics(const Index *idx);
-int save_report(const Index *idx, const char *path);
+void view_document(int id);
+void show_statistics();
+int save_report(const char *path);
 
 #endif

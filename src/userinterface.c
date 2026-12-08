@@ -7,6 +7,7 @@
 #include "index.h"
 #include "benchmark.h"
 
+
 /* Functions written by my teammates */
 int  load_collection(const char *folder);
 int  build_index(void);
@@ -15,7 +16,8 @@ void run_search(const char *query, int topN);
 void view_document(int id);
 int  save_report(const char *filename);
 int  save_index(Node *invIndhead, const char *filename);   /* 0 = ok, -1 = error */
-int  load_index(Node **head, const char *filename);        /* 0 = ok, -1 = error */
+int  load_index(Node **head, const char *filename);/* 0 = ok, -1 = error */
+void rebuild_doc_counts(void);  //Added by Raza, agreed upon function name
 
 /* The global index. It is created in engine.c */
 extern Index g_index;
@@ -192,7 +194,8 @@ void menuLoadIndex(void) {
         indexBuilt = 0;
     }
 
-    if (load_index(&g_index.terms, "index.txt") == 0) {   /* 0 means it worked */
+    if (load_index(&g_index.terms, "index.txt") == 0) { /* 0 means it worked */
+        rebuild_doc_counts(); //Added by Raza, important function call
         indexBuilt = 1;
         printf("Index loaded from index.txt\n");
     } else {

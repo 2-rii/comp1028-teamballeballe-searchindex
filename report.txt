@@ -1,0 +1,165 @@
+Document Search Engine - Report
+================================
+
+=== Collection Statistics ===
+Number of documents      : 133
+Total terms (with repeats): 81809
+Unique terms             : 4789
+Average terms per document: 615.11
+
+=== Per-Document Statistics ===
+ID   File                            Total terms Unique terms
+---- ------------------------------ ------------ ------------
+0    vim_manual_01_part01.txt                648          302
+1    vim_manual_01_part02.txt                276          175
+2    vim_manual_02_part01.txt                649          255
+3    vim_manual_02_part02.txt                668          272
+4    vim_manual_02_part03.txt                688          312
+5    vim_manual_02_part04.txt                699          268
+6    vim_manual_02_part05.txt                393          200
+7    vim_manual_03_part01.txt                628          250
+8    vim_manual_03_part02.txt                670          277
+9    vim_manual_03_part03.txt                669          243
+10   vim_manual_03_part04.txt                641          260
+11   vim_manual_03_part05.txt                362          156
+12   vim_manual_04_part01.txt                692          268
+13   vim_manual_04_part02.txt                689          255
+14   vim_manual_04_part03.txt                656          239
+15   vim_manual_04_part04.txt                445          199
+16   vim_manual_05_part01.txt                741          296
+17   vim_manual_05_part02.txt                719          331
+18   vim_manual_05_part03.txt                711          298
+19   vim_manual_05_part04.txt                714          244
+20   vim_manual_05_part05.txt                636          251
+21   vim_manual_05_part06.txt                171          108
+22   vim_manual_06_part01.txt                725          273
+23   vim_manual_06_part02.txt                704          311
+24   vim_manual_07_part01.txt                708          261
+25   vim_manual_07_part02.txt                622          244
+26   vim_manual_07_part03.txt                681          254
+27   vim_manual_07_part04.txt                208          118
+28   vim_manual_08_part01.txt                670          265
+29   vim_manual_08_part02.txt                722          229
+30   vim_manual_08_part03.txt                674          276
+31   vim_manual_08_part04.txt                204          104
+32   vim_manual_09_part01.txt                674          279
+33   vim_manual_09_part02.txt                768          290
+34   vim_manual_10_part01.txt                686          292
+35   vim_manual_10_part02.txt                656          260
+36   vim_manual_10_part03.txt                616          224
+37   vim_manual_10_part04.txt                660          232
+38   vim_manual_10_part05.txt                616          262
+39   vim_manual_10_part06.txt                494          255
+40   vim_manual_11_part01.txt                696          281
+41   vim_manual_11_part02.txt                684          293
+42   vim_manual_11_part03.txt                428          201
+43   vim_manual_12_part01.txt                665          278
+44   vim_manual_12_part02.txt                633          277
+45   vim_manual_12_part03.txt                397          187
+46   vim_manual_20_part01.txt                694          289
+47   vim_manual_20_part02.txt                695          265
+48   vim_manual_20_part03.txt                433          178
+49   vim_manual_21_part01.txt                681          288
+50   vim_manual_21_part02.txt                703          300
+51   vim_manual_21_part03.txt                632          242
+52   vim_manual_21_part04.txt                420          201
+53   vim_manual_22_part01.txt                717          291
+54   vim_manual_22_part02.txt                664          207
+55   vim_manual_22_part03.txt                487          200
+56   vim_manual_23_part01.txt                707          289
+57   vim_manual_23_part02.txt                678          304
+58   vim_manual_23_part03.txt                331          214
+59   vim_manual_24_part01.txt                655          273
+60   vim_manual_24_part02.txt                714          274
+61   vim_manual_24_part03.txt                695          238
+62   vim_manual_24_part04.txt                726          313
+63   vim_manual_25_part01.txt                710          291
+64   vim_manual_25_part02.txt                658          276
+65   vim_manual_25_part03.txt                697          267
+66   vim_manual_25_part04.txt                417          206
+67   vim_manual_26_part01.txt                659          274
+68   vim_manual_26_part02.txt                459          200
+69   vim_manual_27_part01.txt                713          281
+70   vim_manual_27_part02.txt                713          238
+71   vim_manual_27_part03.txt                692          257
+72   vim_manual_27_part04.txt                156          108
+73   vim_manual_28_part01.txt                656          268
+74   vim_manual_28_part02.txt                673          255
+75   vim_manual_28_part03.txt                737          319
+76   vim_manual_29_part01.txt                689          258
+77   vim_manual_29_part02.txt                669          276
+78   vim_manual_29_part03.txt                656          273
+79   vim_manual_29_part04.txt                468          201
+80   vim_manual_30_part01.txt                688          294
+81   vim_manual_30_part02.txt                710          294
+82   vim_manual_30_part03.txt                639          282
+83   vim_manual_30_part04.txt                670          275
+84   vim_manual_30_part05.txt                214          126
+85   vim_manual_31_part01.txt                653          247
+86   vim_manual_31_part02.txt                709          287
+87   vim_manual_32.txt                       721          247
+88   vim_manual_40_part01.txt                682          302
+89   vim_manual_40_part02.txt                665          261
+90   vim_manual_40_part03.txt                659          259
+91   vim_manual_40_part04.txt                704          257
+92   vim_manual_40_part05.txt                287          162
+93   vim_manual_41_part01.txt                693          313
+94   vim_manual_41_part02.txt                696          272
+95   vim_manual_41_part03.txt                698          308
+96   vim_manual_41_part04.txt                638          273
+97   vim_manual_41_part05.txt                631          244
+98   vim_manual_41_part06.txt                525          221
+99   vim_manual_41_part07.txt                667          251
+100  vim_manual_41_part08.txt                722          291
+101  vim_manual_41_part09.txt                679          246
+102  vim_manual_41_part10.txt                723          293
+103  vim_manual_41_part11.txt                703          279
+104  vim_manual_41_part12.txt                725          308
+105  vim_manual_42_part01.txt                688          305
+106  vim_manual_42_part02.txt                701          270
+107  vim_manual_42_part03.txt                399          215
+108  vim_manual_43_part01.txt                664          260
+109  vim_manual_43_part02.txt                297          143
+110  vim_manual_44_part01.txt                724          294
+111  vim_manual_44_part02.txt                646          231
+112  vim_manual_44_part03.txt                656          212
+113  vim_manual_44_part04.txt                664          232
+114  vim_manual_44_part05.txt                719          294
+115  vim_manual_44_part06.txt                296          170
+116  vim_manual_45_part01.txt                662          269
+117  vim_manual_45_part02.txt                702          291
+118  vim_manual_45_part03.txt                695          271
+119  vim_manual_45_part04.txt                358          190
+120  vim_manual_50.txt                       569          273
+121  vim_manual_51_part01.txt                708          322
+122  vim_manual_51_part02.txt                709          263
+123  vim_manual_51_part03.txt                703          304
+124  vim_manual_51_part04.txt                711          269
+125  vim_manual_51_part05.txt                553          243
+126  vim_manual_52_part01.txt                713          290
+127  vim_manual_52_part02.txt                679          294
+128  vim_manual_52_part03.txt                307          168
+129  vim_manual_90_part01.txt                715          319
+130  vim_manual_90_part02.txt                687          297
+131  vim_manual_90_part03.txt                582          263
+132  vim_manual_90_part04.txt                391          132
+
+=== Index Statistics ===
+Unique terms in index    : 4789
+fileMetadata entries (term-document pairs): 33695
+Average fileMetadatas per term: 7.04
+Longest fileMetadata list     : "for" (in 133 documents)
+
+=== Top 10 Most Frequent Terms ===
+Rank  Term                           Count
+1     you                             2609
+2     this                            1498
+3     for                             1348
+4     vim                             1307
+5     file                            1198
+6     it                              1142
+7     command                         1034
+8     that                            1026
+9     with                             880
+10    line                             841
+

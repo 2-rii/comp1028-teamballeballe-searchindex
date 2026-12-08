@@ -155,5 +155,5 @@ void searchDocs(const char *query, Node *head, Document *docs, int count, int re
 }
 
 void run_search(const char *query, int topN){ //the function the menu calls (userinterface.c). It searches the team's global index
-    searchDocs(query, g_index.terms, g_index.docs, g_index.doc_count, topN);  // ranks and prints the top N results or tells user no matches
+    searchDocs(query, g_index.terms, g_index.docs, g_index.docCount, topN);  // ranks and prints the top N results or tells user no matches
 }

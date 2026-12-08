@@ -10,6 +10,6 @@
 
 int addDoc(Document **docs, int *count, int *space, const char *name);
 void assignIds(Document *docs, int count);
-int fileloader(Document **docs_out);
+int fileloader(const char *dir, Document **docs_out); //Added later, const char means it just cannot be changed.
 
 #endif

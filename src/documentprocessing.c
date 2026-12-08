@@ -47,11 +47,11 @@ void assignIds(Document *docs, int count){ //this function orders the documents 
         docs[i].id = i; // the doc ID is the position in the array of the document
 }
 
-int read_file(const char *name){ //reads the file, prints the name of the file and read the file contents line by line and prints the line
+int read_file(const char *dir, const char *name){ //reads the file, prints the name of the file and read the file contents line by line and prints the line
     FILE *file; // represents the file being read
     char path[1000]; // stores the path of a file
 
-    snprintf(path, sizeof(path), "documents/%s", name); // builds the path of the file which is held in 'path'
+    snprintf(path, sizeof(path), "%s/%s", dir, name); // builds the path of the file which is held in 'path'. Amended later by raza to go around the old hardcoded value.
     file = fopen(path, "r");  // opens the file for reading 
 
     if (file != NULL){  //  makes sure the file opened successfully, if not then it gives a NULL
@@ -61,7 +61,7 @@ int read_file(const char *name){ //reads the file, prints the name of the file a
     return 0;
 }
 
-int fileloader(Document **docs_out){   // this function will read all the .txt files in the documents folder
+int fileloader(const char *dir, Document **docs_out){   // this function will read all the .txt files in the documents folder
     DIR *folder;  // this represents an open folder
     struct dirent *entry;  // this holds the file name while looping
 
@@ -70,14 +70,14 @@ int fileloader(Document **docs_out){   // this function will read all the .txt f
     int space = 0;       // space the array has to store documents
     *docs_out = NULL;
 
-    folder = opendir("documents"); // opens the folder called "documents"
+    folder = opendir(dir); // opens the folder called "documents"
     if (folder == NULL) { // checks if the folder failed to open
         printf("this folder cannot be opened\n");
         return 0;
     }
     while ((entry = readdir(folder)) != NULL){ // goes through every single item in the folder
         if (strstr(entry->d_name, ".txt") != NULL){ // checks if it is .txt and  continues if it is
-            if (read_file(entry->d_name)){  // CHANGED: reading is now done by read_file()
+            if (read_file(dir, entry->d_name)){  // CHANGED: reading is now done by read_file()
                 if (!addDoc(&docs, &count, &space, entry->d_name))  // CHANGED: storing is now done by add_document()
                     break;
             }

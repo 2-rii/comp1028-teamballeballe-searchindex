@@ -1,5 +1,5 @@
 // Linear-scan benchmark
-//Author: Mohammad Azan Misri
+// Author: Mohammad Azaan Misri
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -93,7 +93,7 @@ void run_benchmark(const char *input) {
     clock_t start, end;
     double linearMs, indexMs;
 
-    if (g_index.doc_count <= 0 || g_index.docs == NULL) {
+    if (g_index.docCount <= 0 || g_index.docs == NULL) {
         printf("Please load a collection and build the index first.\n");
         return;
     }
@@ -105,7 +105,7 @@ void run_benchmark(const char *input) {
 
     /* 1) Linear scan: read every document from disk */
     start = clock();
-    for (int i = 0; i < g_index.doc_count; i++) {
+    for (int i = 0; i < g_index.docCount; i++) {
         FILE *fp = open_document(g_index.docs[i].filename);
         if (fp == NULL) continue;
 
