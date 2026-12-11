@@ -137,15 +137,27 @@ int count_unique_terms(char tokens[][MAX_TOKEN_LENGTH], int token_count)
     return unique;
 }
 
-/*
- * POINT 6: Stopword list
+/* POINT 6: Stopword list
  * Stopwords are very common words that do not help when searching
  * Our rule: any word in this list is removed
  * The list ends with NULL so we know where it stops
  */
 const char *stopwords[] = {
-    "a", "an", "the", "is", "are", "was", "were",
-    "and", "or", "of", "to", "in", "on", "can", NULL
+    "a", "about", "above", "after", "again", "against", "all", "also", "am",
+    "an", "and", "any", "are", "as", "at", "be", "because", "been", "before",
+    "being", "below", "between", "both", "but", "by", "can", "could", "did",
+    "do", "does", "doing", "down", "during", "each", "few", "for", "from",
+    "further", "had", "has", "have", "having", "he", "her", "here", "hers",
+    "herself", "him", "himself", "his", "how", "i", "if", "in", "into", "is",
+    "it", "its", "itself", "just", "me", "more", "most", "mr", "my", "myself",
+    "no", "nor", "not", "now", "of", "off", "on", "once", "only", "or",
+    "other", "our", "ours", "ourselves", "out", "over", "own", "said", "same",
+    "she", "should", "so", "some", "such", "than", "that", "the", "their",
+    "theirs", "them", "themselves", "then", "there", "these", "they", "this",
+    "those", "through", "to", "too", "under", "until", "up", "very", "was",
+    "we", "were", "what", "when", "where", "which", "while", "who", "whom",
+    "why", "will", "with", "would", "you", "your", "yours", "yourself",
+    "yourselves", NULL
 };
 
 //Returns 1 if the word is a stopword, otherwise returns 0 
@@ -157,7 +169,7 @@ int is_stopword(char word[])
     {
         if (strcmp(word, stopwords[i]) == 0)
         {
-            return 1;   /* found itso it is a stopword */
+            return 1;   /* found it, so it is a stopword */
         }
     }
     return 0;           //not in the list 
@@ -181,9 +193,3 @@ int remove_stopwords(char tokens[][MAX_TOKEN_LENGTH], int token_count)
 
     return new_count;
 }
-
-
-
-
-
-
