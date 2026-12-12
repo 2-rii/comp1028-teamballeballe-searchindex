@@ -161,18 +161,19 @@ const char *stopwords[] = {
 };
 
 //Returns 1 if the word is a stopword, otherwise returns 0 
-int is_stopword(char word[])
-{
+int is_stopword(char word[]){
     int i;
 
-    for (i = 0; stopwords[i] != NULL; i++)
-    {
-        if (strcmp(word, stopwords[i]) == 0)
-        {
-            return 1;   /* found it, so it is a stopword */
+    if (strlen(word) < 2){      // one-letter leftovers like the s and t from 's and n't 
+        return 1;
+    }
+
+    for (i = 0; stopwords[i] != NULL; i++){
+        if (strcmp(word, stopwords[i]) == 0){
+            return 1;           /* found it, so it is a stopword */
         }
     }
-    return 0;           //not in the list 
+    return 0;                   /* not in the list */
 }
 
 /* Keeps only the words that are NOT stopwords.

@@ -10,6 +10,7 @@
 #include "index.h"
 
 extern Index g_index;
+extern char g_folder[256];
 
 // Repeating the index lookup 1000 times because a single lookup finishes too fast for clock() to catch
 #define INDEX_REPEATS 1000
@@ -19,6 +20,10 @@ extern Index g_index;
 static FILE *open_document(const char *filename) {
     const char *prefixes[] = { "", "documents/", "src/documents/" };
     char path[600];
+
+    snprintf(path, sizeof(path), "%s/%s", g_folder, filename);
+    FILE *first = fopen(path, "r");
+    if (first != NULL) return first;
 
     for (int i = 0; i < 3; i++) {
         snprintf(path, sizeof(path), "%s%s", prefixes[i], filename);

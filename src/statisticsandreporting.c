@@ -9,6 +9,7 @@
 /* The teams global index. It is created in engine.c (Raza);
    extern means this lives in another file, let me use it here */
 extern Index g_index;
+extern char g_folder[256];
 
 
 //A little box holding a word plus how many times it appears overall.
@@ -276,7 +277,7 @@ void view_document(int id)
        folder, so try it as it is first, then inside documents/. */
     fp = fopen(d->filename, "r");
     if (fp == NULL) {
-        snprintf(fallback_path, sizeof(fallback_path), "documents/%s", d->filename);
+        snprintf(fallback_path, sizeof(fallback_path), "%s/%s", g_folder, d->filename);
         fp = fopen(fallback_path, "r");
     }
     if (fp == NULL) {
