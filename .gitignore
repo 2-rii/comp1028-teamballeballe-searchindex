@@ -55,11 +55,5 @@ dkms.conf
 *.dwo
 
 bbc_flat/
-bbc_x10/
-bbcsport/
-documents/bbcsport/
-results/
-results_all.txt
-index.txt
-report.txt
-.DS_Store
+*.exe
+*.o

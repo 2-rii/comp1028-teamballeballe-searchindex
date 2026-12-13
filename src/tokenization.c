@@ -1,5 +1,5 @@
 // Tokenizer
-// Author(s): Ayaan Sheikh & Mohammad Azaan Misri
+// Author(s): Ayaan Sheikh & Mohammad Azan Misri
 
 
 #include <stdio.h> /*for printf*/
