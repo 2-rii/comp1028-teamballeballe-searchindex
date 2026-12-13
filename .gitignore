@@ -57,3 +57,11 @@ dkms.conf
 bbc_flat/
 *.exe
 *.o
+bbc_x10/
+bbcsport/
+data/
+results/
+results_all.txt
+index.txt
+report.txt
+.DS_Store
